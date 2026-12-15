@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An educational microbiome machine learning project exploring gut microbial composition and Alzheimer's disease groups.">
+<title>Gut Microbiota & Alzheimer's Disease | ML Project</title>
+<style>
+:root{--navy:#14243a;--blue:#2f6f9f;--sky:#eaf3f9;--ink:#243447;--muted:#627286;--line:#dce5ec;--paper:#f7f9fb;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+header{background:linear-gradient(130deg,#14243a,#245b83);color:white;padding:64px 22px 58px}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;color:#c8dfef;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:14px 0;max-width:850px}
+header p{max-width:760px;color:#e2edf5;font-size:1.08rem}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{color:var(--navy);text-decoration:none;font-weight:700;white-space:nowrap;font-size:.9rem}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:1.8rem;color:var(--navy);margin:0 0 10px}
+h3{color:var(--navy);margin:0 0 8px}
+.lead{color:var(--muted);max-width:800px;margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px}
+.metric{font-size:2rem;font-weight:800;color:var(--blue);line-height:1.2}
+.metric-label{font-size:.88rem;color:var(--muted);margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.chart{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;overflow:hidden}
+.chart-title{font-weight:700;color:var(--navy);margin-bottom:14px}
+.bar-row{display:grid;grid-template-columns:minmax(135px, 1.25fr) 3fr 55px;gap:10px;align-items:center;margin:11px 0;font-size:.88rem}
+.bar-label{overflow-wrap:anywhere;color:#34465a}
+.track{height:14px;background:#edf2f6;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:#367ba8;border-radius:20px}
+.value{text-align:right;font-variant-numeric:tabular-nums;color:#4d6074}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.94rem}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+th{color:var(--navy);background:#f2f6f9}
+.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:480px;margin:18px auto}
+.cell{padding:24px 10px;text-align:center;border-radius:10px;background:#e3eef6}
+.cell.dark{background:#286a9c;color:white}.cell strong{display:block;font-size:1.8rem}
+.matrix-label{text-align:center;color:var(--muted);font-size:.88rem}
+.note{background:#fff8e8;border-left:4px solid #d49b35;padding:14px 16px;border-radius:6px;color:#594a2d;margin-top:18px}
+.callout{background:var(--sky);border-radius:12px;padding:18px;margin-top:18px}
+footer{background:var(--navy);color:#dce8f1;padding:30px 0;font-size:.9rem}
+footer a{color:#fff}
+.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.bar-row{grid-template-columns: minmax(110px,1.1fr) 2fr 48px;font-size:.78rem}.card,.panel{padding:15px}}
+@media(max-width:420px){.cards{grid-template-columns:1fr 1fr}.bar-row{grid-template-columns:105px 1fr 43px;gap:6px}.chart{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="eyebrow">Microbiome × Machine Learning</div>
+  <h1>Exploring Gut Microbiota in Alzheimer's Disease</h1>
+  <p>An educational project using microbial relative-abundance data and a Random Forest classifier to explore differences between Alzheimer's disease (AD) and control samples.</p>
+ </div>
+</header>
+<nav><div class="wrap">
+ <a href="#overview">Overview</a><a href="#data">Dataset</a><a href="#microbes">Microbiome</a><a href="#model">Machine Learning</a><a href="#importance">Feature Importance</a><a href="#conclusion">Conclusion</a>
+</div></nav>
+<main>
+<section id="overview"><div class="wrap">
+ <h2>Project Overview</h2>
+ <p class="lead">Research question: Can gut microbiota composition help distinguish AD samples from control samples in this dataset?</p>
+ <div class="cards">
+  <div class="card"><div class="metric">86</div><div class="metric-label">Total samples</div></div>
+  <div class="card"><div class="metric">123</div><div class="metric-label">Microbial features</div></div>
+  <div class="card"><div class="metric">43 / 43</div><div class="metric-label">Control / AD samples</div></div>
+  <div class="card"><div class="metric">55.56%</div><div class="metric-label">Test accuracy</div></div>
+ </div>
+ <div class="callout"><strong>Project aim</strong><br>This website presents a basic exploratory analysis and a preliminary machine-learning experiment. It is intended for coursework and does not provide medical diagnosis.</div>
+</div></section>
+<section id="data"><div class="wrap">
+ <h2>Dataset & Quality Check</h2>
+ <p class="lead">The dataset contains 86 samples and 148 columns, including sample metadata, group labels, simulated clinical fields, and 123 genus-level microbial features.</p>
+ <div class="grid2">
+  <div class="panel"><h3>Sample distribution</h3>
+   <div class="bar-row"><span class="bar-label">Control</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">43</span></div>
+   <div class="bar-row"><span class="bar-label">AD</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">43</span></div>
+   <p class="small">Each group represents 50% of the dataset.</p>
+  </div>
+  <div class="panel"><h3>Data quality summary</h3>
+   <table><tr><th>Check</th><th>Result</th></tr>
+   <tr><td>Microbial features</td><td>123</td></tr>
+   <tr><td>Missing microbial values</td><td>0</td></tr>
+   <tr><td>BMI_category missing</td><td>86</td></tr>
+   <tr><td>Groups</td><td>AD / Control</td></tr></table>
+  </div>
+ </div>
+ <p class="small">BMI_category was entirely missing and was not used. Simulated clinical variables (columns beginning with “Sim_”) were excluded from model inputs. The classifier used the 123 microbial features only.</p>
+</div></section>
+<section id="microbes"><div class="wrap">
+ <h2>Top 10 Most Abundant Microbial Genera</h2>
+ <p class="lead">Mean relative abundance was calculated across all 86 samples. Values are proportions; for example, 0.1052 is approximately 10.52%.</p>
+ <div class="chart"><div class="chart-title">Mean relative abundance</div>
+  <div class="bar-row"><span class="bar-label">Escherichia-Shigella</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">0.1052</span></div>
+  <div class="bar-row"><span class="bar-label">Faecalibacterium</span><div class="track"><div class="fill" style="width:83.9%"></div></div><span class="value">0.0882</span></div>
+  <div class="bar-row"><span class="bar-label">Bacteroides</span><div class="track"><div class="fill" style="width:69.6%"></div></div><span class="value">0.0732</span></div>
+  <div class="bar-row"><span class="bar-label">Unclassified Lachnospiraceae</span><div class="track"><div class="fill" style="width:58.9%"></div></div><span class="value">0.0620</span></div>
+  <div class="bar-row"><span class="bar-label">Incertae Sedis</span><div class="track"><div class="fill" style="width:57.4%"></div></div><span class="value">0.0604</span></div>
+  <div class="bar-row"><span class="bar-label">Blautia</span><div class="track"><div class="fill" style="width:38.0%"></div></div><span class="value">0.0400</span></div>
+  <div class="bar-row"><span class="bar-label">Enterococcus</span><div class="track"><div class="fill" style="width:34.4%"></div></div><span class="value">0.0362</span></div>
+  <div class="bar-row"><span class="bar-label">Streptococcus</span><div class="track"><div class="fill" style="width:30.4%"></div></div><span class="value">0.0319</span></div>
+  <div class="bar-row"><span class="bar-label">Bifidobacterium</span><div class="track"><div class="fill" style="width:29.8%"></div></div><span class="value">0.0313</span></div>
+  <div class="bar-row"><span class="bar-label">Megamonas</span><div class="track"><div class="fill" style="width:23.3%"></div></div><span class="value">0.0245</span></div>
+ </div>
+ <p class="small">These are overall averages across both groups. They do not show whether a genus is higher in AD than in Control.</p>
+</div></section>
+<section id="model"><div class="wrap">
+ <h2>Machine Learning: Random Forest</h2>
+ <p class="lead">A Random Forest classifier was trained to predict the group label from the 123 microbial features.</p>
+ <div class="cards">
+  <div class="card"><div class="metric">68</div><div class="metric-label">Training samples</div></div>
+  <div class="card"><div class="metric">18</div><div class="metric-label">Testing samples</div></div>
+  <div class="card"><div class="metric">0.56</div><div class="metric-label">Accuracy</div></div>
+  <div class="card"><div class="metric">0.53</div><div class="metric-label">Macro F1-score</div></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h3>Confusion matrix</h3><div class="matrix-label">Actual labels (rows) × Predicted labels (columns)</div>
+   <div class="matrix">
+    <div class="cell"><span>Control → Control</span><strong>3</strong></div>
+    <div class="cell dark"><span>Control → AD</span><strong>6</strong></div>
+    <div class="cell"><span>AD → Control</span><strong>2</strong></div>
+    <div class="cell dark"><span>AD → AD</span><strong>7</strong></div>
+   </div>
+   <div class="matrix-label">Correct predictions: 10 of 18</div>
+  </div>
+  <div class="panel"><h3>Classification metrics</h3>
+   <table><tr><th>Metric</th><th>AD</th><th>Control</th></tr>
+   <tr><td>Precision</td><td>0.54</td><td>0.60</td></tr>
+   <tr><td>Recall</td><td>0.78</td><td>0.33</td></tr>
+   <tr><td>F1-score</td><td>0.64</td><td>0.43</td></tr></table>
+   <p class="small">Overall accuracy: 0.5556 (55.56%).</p>
+  </div>
+ </div>
+ <div class="note"><strong>Interpretation:</strong> In this single train/test split, the model correctly classified 10 of 18 test samples. Recall was higher for AD (0.78) than Control (0.33), suggesting the model predicted AD more readily. The small test set means the result is uncertain and should not be generalized.</div>
+</div></section>
+<section id="importance"><div class="wrap">
+ <h2>Top 10 Microbial Feature Importance</h2>
+ <p class="lead">Feature importance indicates how much each feature contributed to the Random Forest's splitting decisions in this fitted model.</p>
+ <div class="chart"><div class="chart-title">Random Forest feature importance</div>
+  <div class="bar-row"><span class="bar-label">Enterocloster</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="value">0.0611</span></div>
+  <div class="bar-row"><span class="bar-label">Thomasclavelia</span><div class="track"><div class="fill" style="width:67.4%"></div></div><span class="value">0.0411</span></div>
+  <div class="bar-row"><span class="bar-label">Phascolarctobacterium</span><div class="track"><div class="fill" style="width:53.0%"></div></div><span class="value">0.0323</span></div>
+  <div class="bar-row"><span class="bar-label">Incertae Sedis</span><div class="track"><div class="fill" style="width:52.3%"></div></div><span class="value">0.0319</span></div>
+  <div class="bar-row"><span class="bar-label">[Ruminococcus] gnavus group</span><div class="track"><div class="fill" style="width:41.7%"></div></div><span class="value">0.0255</span></div>
+  <div class="bar-row"><span class="bar-label">Bacteroides</span><div class="track"><div class="fill" style="width:39.3%"></div></div><span class="value">0.0240</span></div>
+  <div class="bar-row"><span class="bar-label">Roseburia</span><div class="track"><div class="fill" style="width:27.5%"></div></div><span class="value">0.0168</span></div>
+  <div class="bar-row"><span class="bar-label">Eisenbergiella</span><div class="track"><div class="fill" style="width:26.7%"></div></div><span class="value">0.0163</span></div>
+  <div class="bar-row"><span class="bar-label">Bilophila</span><div class="track"><div class="fill" style="width:26.5%"></div></div><span class="value">0.0162</span></div>
+  <div class="bar-row"><span class="bar-label">Anaerostipes</span><div class="track"><div class="fill" style="width:26.1%"></div></div><span class="value">0.0159</span></div>
+ </div>
+ <p class="small">Enterocloster had the highest feature-importance score (0.0611) in this fitted model. Feature importance is not evidence of causation, disease association, or clinical biomarker validity.</p>
+</div></section>
+<section id="conclusion"><div class="wrap">
+ <h2>Conclusion & Limitations</h2>
+ <p>The dataset was balanced, with 43 AD samples and 43 Control samples. The exploratory analysis identified the most abundant microbial genera across the complete dataset. A Random Forest model achieved 55.56% accuracy on a held-out test set of 18 samples, indicating limited classification performance in this experiment.</p>
+ <h3>Study limitations</h3>
+ <ul>
+  <li>The dataset is small (86 samples), so performance estimates are unstable.</li>
+  <li>The result is based on one train/test split and may vary with a different split.</li>
+  <li>Overall microbial abundance does not establish differences between AD and Control groups.</li>
+  <li>Feature importance does not establish biological causality.</li>
+  <li>This educational model is not intended for clinical diagnosis or medical decision-making.</li>
+ </ul>
+ <div class="callout"><strong>Future work</strong><br>Future analysis could use repeated or stratified cross-validation, compare additional classification algorithms, and examine microbial differences between AD and Control groups using appropriate statistical methods.</div>
+</div></section>
+</main>
+<footer><div class="wrap">
+ <strong>Gut Microbiota & Machine Learning Project</strong><br>
+ <span>Educational coursework website · Random Forest exploratory analysis</span>
+</div></footer>
+</body>
+</html>
