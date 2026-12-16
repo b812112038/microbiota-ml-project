@@ -7,14 +7,14 @@
 <title>荒野微生物誌｜Gut Microbiota & Alzheimer's Disease</title>
 <style>
 :root {
-  --forest:#202b23;
-  --moss:#53634a;
-  --sage:#89947b;
-  --paper:#e9e3d2;
-  --cream:#f3efe4;
-  --ink:#30372e;
-  --muted:#74796d;
-  --line:#d2cbb9;
+  --forest: #18271e;
+  --moss: #536b4a;
+  --sage: #89947b;
+  --paper: #e8e2d2;
+  --cream: #f3efe4;
+  --ink: #30372e;
+  --muted: #74796d;
+  --line: #c9c3b3;
 }
 *{box-sizing:border-box;scroll-behavior:smooth}
 body{
@@ -23,18 +23,45 @@ body{
   line-height:1.8;
 }
 header{
-  background:linear-gradient(120deg,#1b2921,#394b39);
-  color:#f3efe4;padding:75px 8% 85px;
-  position:relative;overflow:hidden;
+  background:
+    linear-gradient(90deg,rgba(20,34,25,.96),rgba(35,55,39,.82)),
+    linear-gradient(135deg,#18271e,#536b4a);
+  color:#f3efe4;
+  padding:85px 8% 78px;
+  position:relative;
+  overflow:hidden;
 }
 header:after{
-  content:"✳";position:absolute;right:8%;top:5px;
-  font-size:230px;color:#ffffff0b;
+  content:"✳";
+  position:absolute;
+  right:8%;
+  top:5px;
+  font-size:230px;
+  color:rgba(243,239,228,.045);
 }
-.eyebrow{letter-spacing:4px;font-size:12px;color:#c2c9b5}
-h1{font-size:clamp(32px,5vw,54px);line-height:1.3;margin:20px 0}
-header p{max-width:700px;color:#dedfd2;font-size:16px}
-.header-line{width:55px;height:3px;background:#a5ae8e;margin:25px 0}
+.eyebrow{
+  letter-spacing:4px;
+  font-size:12px;
+  color:#b7bd9e;
+  font-weight:700;
+}
+h1{
+  font-size:clamp(32px,5vw,54px);
+  line-height:1.3;
+  margin:20px 0;
+  color:#f3efe4;
+}
+header p{
+  max-width:700px;
+  color:#dedfd2;
+  font-size:16px;
+}
+.header-line{
+  width:55px;
+  height:3px;
+  background:#a5ae8e;
+  margin:25px 0;
+}
 nav{
   position:sticky;top:0;z-index:10;background:#f3efe4f5;
   border-bottom:1px solid var(--line);backdrop-filter:blur(8px);
@@ -54,14 +81,37 @@ h3{font-size:17px;color:var(--forest)}
 .lead{color:var(--muted);max-width:780px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:25px}
 .card{
-  background:#fffdf7;border:1px solid var(--line);
-  padding:20px;border-radius:5px;
+  background:var(--cream);
+  border:1px solid #c9c3ad;
+  padding:24px;
+  border-radius:9px;
+  box-shadow:0 3px 10px rgba(24,39,30,0.07);
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
 }
-.metric{font-size:34px;font-weight:800;color:var(--moss);line-height:1.4}
-.card small{color:var(--muted)}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 6px 16px rgba(24,39,30,0.12);
+}
+
+.metric{
+  font-size:34px;
+  font-weight:800;
+  color:var(--moss);
+  line-height:1.4;
+}
+
+.card small{
+  color:var(--muted);
+}
+
 .panel{
-  background:#fffdf7;border:1px solid var(--line);
-  padding:24px;border-radius:5px;margin-top:22px;
+  background:var(--cream);
+  border:1px solid #c9c3ad;
+  padding:26px;
+  border-radius:9px;
+  margin-top:22px;
+  box-shadow:0 3px 10px rgba(24,39,30,0.05);
 }
 .chart-row{
   display:grid;grid-template-columns:230px 1fr 65px;
